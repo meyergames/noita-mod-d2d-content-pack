@@ -1,4 +1,5 @@
-
+local mod_author = "$d2d_mod_name"
+local mod_origin = "$d2d_author_name_dani2d"
 
 d2d_perks = {
 
@@ -1577,6 +1578,13 @@ d2d_perk_reworks = {
         end,
 	},
 }
+
+for _,d2d_perk_list in ipairs({d2d_perks, d2d_cross_mod_perks, d2d_blurses, d2d_curses, d2d_perk_reworks}) do
+	for _,perk in ipairs(d2d_perk_list) do
+		perk.origin = perk.origin or mod_origin
+		perk.author = perk.author or mod_author
+	end
+end
 
 
 

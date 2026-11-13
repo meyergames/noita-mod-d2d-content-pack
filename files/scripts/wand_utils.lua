@@ -225,7 +225,7 @@ function wand_upgrade_cast_delay( wand, percent, min_increase, limit )
 		return true
 	end
 
-	GamePrint(GameTextGet("$log_d2d_wand_upgrade_fail_cast_delay", wand:GetName()))
+	GamePrint(GameTextGet("$log_d2d_wand_upgrade_fail_cast_delay", (wand:GetName()) or "wand"))
 	return false
 end
 
@@ -376,7 +376,7 @@ function try_promote_random_inv_spell(wand)
 	end
 
 	local starting_num_spells = #spells
-	max_promotions = 4 - #always_casts --lower the amount of allowed promotions if cap is already taken up
+	max_promotions = math.min(max_promotions, max_allowed_always_casts - #always_casts) --lower the amount of allowed promotions if cap is already taken up
 	local promotions = 0
 	for i = 1, starting_num_spells do
 		local rnd = Random(1,#spells)

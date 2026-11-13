@@ -1,3 +1,6 @@
+local mod_author = "$d2d_mod_name"
+local mod_origin = "$d2d_author_name_dani2d"
+
 function HasSettingFlag(name)
     return ModSettingGet(name) or false
 end
@@ -2840,6 +2843,8 @@ d2d_actions = {
 
 if actions ~= nil then
 	for k, v in pairs( d2d_actions ) do
+		v.origin = v.origin or mod_origin
+		v.author = v.author or mod_author
 		if not HasSettingFlag( v.id.."_disabled" ) then
 			if v.only_if_mod_enabled then
 				if ModIsEnabled( v.only_if_mod_enabled ) then
