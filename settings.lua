@@ -503,6 +503,16 @@ mod_settings =
         ui_description = "",
         settings = {
             {
+                id = "spells_prob_weight",
+                ui_name = "D2D spells probability weight",
+                ui_description = "Adjust the frequency of D2D spells appearance.",
+                value_default = 100,
+                value_min = 0,
+                value_max = 200,
+                value_display_formatting = " $0 %",
+                scope = MOD_SETTING_SCOPE_RUNTIME,
+            },
+            {
                 id = "more_starting_wand_variety",
                 ui_name = "More starting wand variety",
                 ui_description = "When enabled, your starting wand may contain a wider\nvariety of the base game's projectile spells.",

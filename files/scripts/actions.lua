@@ -11,6 +11,25 @@ function RemoveSettingFlag(name)
     ModSettingRemove(name)
 end
 
+function WeightProbabilities(prob_string)
+	-- input is a comma-separated string like "0.4,0.6,0.8,0.9,0.8,0.7,0.6",
+	-- output is also comma-separated string, but every element has been multiplied by prob_weight
+
+	local prob_weight = ModSettingGet("D2DContentPack.spells_prob_weight") / 100
+	if (prob_weight == nil) then prob_weight = 1 end
+
+	local probs = split_string(prob_string, ',')
+
+	local new_probs = {}
+
+	for i, prob in ipairs(probs) do
+		new_probs[i] = prob * prob_weight
+	end
+
+	return table.concat(new_probs, ',')
+
+end
+
 d2d_actions = {
     {
 	    id                  = "D2D_OVERCLOCK",
@@ -2019,7 +2038,13 @@ d2d_actions = {
 		action 		        = function()
 								if reflecting then return end
 
+								local card_lookahead = 1
+
 								local next_card = deck[1]
+								while ( ( #deck >= card_lookahead ) and (next_card.id == "D2D_RECYCLE") ) do 
+									card_lookahead = card_lookahead + 1
+									next_card = deck[card_lookahead]
+								end
 								if next_card and next_card.uses_remaining > 0 then
 
 									-- prevent the spell from gaining more uses than it had
@@ -2838,6 +2863,10 @@ d2d_actions = {
 if actions ~= nil then
 	for k, v in pairs( d2d_actions ) do
 		if not HasSettingFlag( v.id.."_disabled" ) then
+			-- Ajust probabilities
+			if v.spawn_probability ~= nil then
+				v.spawn_probability = WeightProbabilities( v.spawn_probability )
+			end
 			if v.only_if_mod_enabled then
 	            local mods = split_string( v.only_if_mod_enabled, '|' )
 	            local add_to_table = false
@@ -3073,6 +3102,46 @@ if actions ~= nil and ModSettingGet( "D2DContentPack.nerf_greek_spells" ) then
 	    },
 
 	    ["APOTHEOSIS_CHI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_PI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_KAPPA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_ETA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_XI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_PSI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_IOTA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_THETA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_LAMBDA"] = {
 	    	max_uses = 30,
 	    	never_unlimited = true,
 	    },
